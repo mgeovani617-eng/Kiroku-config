@@ -2,29 +2,6 @@
   "_comentario": "Catálogo curado de Kiroku. En Inicio y Biblioteca SOLO se muestran estos animes (IDs de AniList). Añade o quita IDs aquí y en la app pulsa 'Actualizar catálogo y reglas': no hay que recompilar el APK.",
   "version": 1,
   "animeIds": [
-    1,
-    20,
-    21,
-    30,
-    813,
-    1535,
-    5114,
-    9253,
-    11061,
-    16465,
-    17389,
-    20464,
-    20605,
-    21507,
-    30276,
-    31964,
-    34599,
-    101348,
-    101922,
-    113415,
-    127230,
-    140960,
-    150672,
-    154587
+    97940
   ]
 }
