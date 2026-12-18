@@ -1,24 +1,43 @@
 {
-  "_comentario": "Reglas del RemoteScraperEngine de Kiroku. Edita proveedores, URLs y prioridades aquí y en la app pulsa 'Actualizar catálogo y reglas': los cambios llegan sin recompilar. Tipos soportados: consumet_gogo (search+info+watch por título), json_sources_template (API JSON con plantilla {anilistId}/{episode}/{title}/{slug}) y html_stream_scan (escanea .m3u8/.mp4 en una página y hasta 3 iframes anidados).",
+  "_comentario": "Reglas del RemoteScraperEngine de Kiroku. Edita proveedores, URLs y prioridades aquí y en la app pulsa 'Actualizar catálogo y reglas': los cambios llegan sin recompilar.",
   "version": 2,
   "cacheTtlMinutes": 8,
   "requestTimeoutSeconds": 4,
   "healthCheckTimeoutSeconds": 3,
   "maxCandidatesPerEpisode": 24,
   "defaultHeaders": {
-    "Accept": "*/*"
+    "Accept": "*/*",
+    "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
   },
   "languageHints": {
     "lat": ["latino", "es-419", "esp-lat", "espanol latino", "español latino", "doblaje latino", "doblaje-es"],
     "es": ["castellano", "es-es", "cast", "espanol-es", "español-es", "español castellano"],
     "en": ["-dub", "dub", "english", "ingles", "inglés", "dublado"],
-    "sub": ["-sub", "sub", "subtitulado", "subtitulada", "japanese", "vose", "vo"]
+    "sub": ["-sub", "sub", "subtitulado", "subtitulada", "japanese", "vose"]
   },
   "providers": [
     {
-      "id": "consumet_gogo_sub",
+      "id": "consumet_vercel_sub",
       "enabled": true,
       "priority": 1,
+      "type": "consumet_gogo",
+      "baseUrl": "https://consumet-api-psi.vercel.app",
+      "dubMode": false,
+      "forcedLang": "sub"
+    },
+    {
+      "id": "consumet_railway_sub",
+      "enabled": true,
+      "priority": 2,
+      "type": "consumet_gogo",
+      "baseUrl": "https://consumet-api-production.up.railway.app",
+      "dubMode": false,
+      "forcedLang": "sub"
+    },
+    {
+      "id": "consumet_gogo_sub",
+      "enabled": true,
+      "priority": 3,
       "type": "consumet_gogo",
       "baseUrl": "https://api.consumet.org",
       "dubMode": false,
@@ -27,32 +46,24 @@
     {
       "id": "consumet_gogo_en",
       "enabled": true,
-      "priority": 2,
+      "priority": 4,
       "type": "consumet_gogo",
       "baseUrl": "https://api.consumet.org",
       "dubMode": true,
       "forcedLang": "en"
     },
     {
-      "id": "consumet_railway_sub",
-      "enabled": true,
-      "priority": 3,
-      "type": "consumet_gogo",
-      "baseUrl": "https://consumet-api-production.up.railway.app",
-      "dubMode": false,
-      "forcedLang": "sub"
-    },
-    {
-      "id": "json_api_ejemplo",
+      "id": "json_api_lat",
       "enabled": false,
-      "priority": 10,
+      "priority": 5,
       "type": "json_sources_template",
       "urlTemplate": "https://tu-api.ejemplo/episodio/{anilistId}/{episode}",
       "sourcesPath": "sources",
       "urlField": "url",
       "qualityField": "quality",
       "headersField": "headers",
-      "langField": "lang"
+      "langField": "lang",
+      "forcedLang": "lat"
     },
     {
       "id": "html_scan_ejemplo",
