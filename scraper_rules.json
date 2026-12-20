@@ -1,43 +1,59 @@
 {
-  "_comentario": "Reglas del RemoteScraperEngine de Kiroku. Edita proveedores, URLs y prioridades aquí y en la app pulsa 'Actualizar catálogo y reglas': los cambios llegan sin recompilar.",
-  "version": 2,
+  "_comentario": "Reglas del RemoteScraperEngine de Kiroku. Edita proveedores, URLs y prioridades aquí y en la app pulsa 'Actualizar catálogo y reglas': los cambios llegan sin recompilar. Tipos soportados: consumet_gogo (search+info+watch por título), json_sources_template (API JSON con plantilla {anilistId}/{episode}/{title}/{slug}) y html_stream_scan (escanea .m3u8/.mp4 en una página y hasta 3 iframes anidados). NOTA v3: las instancias públicas de Consumet/gogoanime están desactivadas porque ya no responden (solo hacían perder 4 s por consulta). Actívalas de nuevo solo si apuntas baseUrl a una instancia propia (self-hosted) que funcione. v4: nueva sección 'embedHosts' para registrar espejos/dominios nuevos de un servidor SIN recompilar: {\"streamwish\": [\"dominio-nuevo\"]} (clave = servidor canónico en minúsculas; fragmentos de 3 a 40 letras sin '/' ni espacios). Claves canónicas: okru, mp4upload, uqload, videobin, yourupload, sendvid, vidmoly, streamhub, upstream, vidoza, playerwish, streamwish, vidhide, filemoon, streamtape, doodstream, mixdrop, lulu, listeamed, voe. Si un servidor nuevo no está en la lista también funciona (extracción genérica); registrarlo solo mejora su nombre, su agrupación y su reputación.",
+  "version": 4,
   "cacheTtlMinutes": 8,
   "requestTimeoutSeconds": 4,
   "healthCheckTimeoutSeconds": 3,
   "maxCandidatesPerEpisode": 24,
   "defaultHeaders": {
-    "Accept": "*/*",
-    "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+    "Accept": "*/*"
   },
   "languageHints": {
-    "lat": ["latino", "es-419", "esp-lat", "espanol latino", "español latino", "doblaje latino", "doblaje-es"],
-    "es": ["castellano", "es-es", "cast", "espanol-es", "español-es", "español castellano"],
-    "en": ["-dub", "dub", "english", "ingles", "inglés", "dublado"],
-    "sub": ["-sub", "sub", "subtitulado", "subtitulada", "japanese", "vose"]
+    "lat": [
+      "latino",
+      "es-419",
+      "esp-lat",
+      "espanol latino",
+      "español latino",
+      "doblaje latino",
+      "doblaje-es"
+    ],
+    "es": [
+      "castellano",
+      "es-es",
+      "cast",
+      "espanol-es",
+      "español-es",
+      "español castellano"
+    ],
+    "en": [
+      "-dub",
+      "dub",
+      "english",
+      "ingles",
+      "inglés",
+      "dublado"
+    ],
+    "sub": [
+      "-sub",
+      "sub",
+      "subtitulado",
+      "subtitulada",
+      "japanese",
+      "vose",
+      "vo"
+    ]
+  },
+  "embedHosts": {
+    "_ejemplo": [
+      "espejo-nuevo"
+    ]
   },
   "providers": [
     {
-      "id": "consumet_vercel_sub",
-      "enabled": true,
-      "priority": 1,
-      "type": "consumet_gogo",
-      "baseUrl": "https://consumet-api-psi.vercel.app",
-      "dubMode": false,
-      "forcedLang": "sub"
-    },
-    {
-      "id": "consumet_railway_sub",
-      "enabled": true,
-      "priority": 2,
-      "type": "consumet_gogo",
-      "baseUrl": "https://consumet-api-production.up.railway.app",
-      "dubMode": false,
-      "forcedLang": "sub"
-    },
-    {
       "id": "consumet_gogo_sub",
-      "enabled": true,
-      "priority": 3,
+      "enabled": false,
+      "priority": 1,
       "type": "consumet_gogo",
       "baseUrl": "https://api.consumet.org",
       "dubMode": false,
@@ -45,25 +61,33 @@
     },
     {
       "id": "consumet_gogo_en",
-      "enabled": true,
-      "priority": 4,
+      "enabled": false,
+      "priority": 2,
       "type": "consumet_gogo",
       "baseUrl": "https://api.consumet.org",
       "dubMode": true,
       "forcedLang": "en"
     },
     {
-      "id": "json_api_lat",
+      "id": "consumet_railway_sub",
       "enabled": false,
-      "priority": 5,
+      "priority": 3,
+      "type": "consumet_gogo",
+      "baseUrl": "https://consumet-api-production.up.railway.app",
+      "dubMode": false,
+      "forcedLang": "sub"
+    },
+    {
+      "id": "json_api_ejemplo",
+      "enabled": false,
+      "priority": 10,
       "type": "json_sources_template",
       "urlTemplate": "https://tu-api.ejemplo/episodio/{anilistId}/{episode}",
       "sourcesPath": "sources",
       "urlField": "url",
       "qualityField": "quality",
       "headersField": "headers",
-      "langField": "lang",
-      "forcedLang": "lat"
+      "langField": "lang"
     },
     {
       "id": "html_scan_ejemplo",
